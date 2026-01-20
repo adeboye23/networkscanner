@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Scanner - NEWS CENTRAL</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">NEWS CENTRAL</div>
+    <div class="scan-container">
+      <button id="scanButton" onclick="scanNetwork()">Scan Network</button>
+      <span id="spinner" class="spinner hidden"></span>
+    </div>
+  </header>
+  <main>
+    <div class="filter-container">
+      <label>
+        <input type="checkbox" id="activeFilter" onchange="filterTable()"> Show Active Only
+      </label>
+      <input type="text" id="searchBar" placeholder="Search IP, Status, or Services..." oninput="filterTable()">
+    </div>
+    <div id="summary">
+      <p>Total Devices: <span id="totalDevices">0</span></p>
+      <p>Active Devices: <span id="activeDevices">0</span></p>
+      <p>Idle Devices: <span id="idleDevices">0</span></p>
+    </div>
+    <div id="chartContainer">
+      <div class="chart">
+        <h3>Device Status</h3>
+        <canvas id="statusChart" style="max-width: 400px; max-height: 400px;"></canvas>
+      </div>
+      <div class="chart">
+        <h3>Service Distribution</h3>
+        <canvas id="serviceChart" style="max-width: 400px; max-height: 400px;"></canvas>
+      </div>
+    </div>
+    <table id="deviceTable">
+      <thead>
+        <tr>
+          <th>IP Address</th>
+          <th>Status</th>
+          <th>Location</th>
+          <th>Name</th>
+          <th>Serial Number</th>
+          <th>Services</th>
+        </tr>
+      </thead>
+      <tbody id="deviceBody"></tbody>
+    </table>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
